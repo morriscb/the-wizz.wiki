@@ -4,7 +4,7 @@ This wiki is dedicated to getting you, the user up to speed with the code as fas
 
 pair_maker.py demo: 
 * [STOMP maps](https://github.com/morriscb/The-wiZZ/wiki/STOMP-Map-demo)
-* The-wiZZ HDF5 data file creation
+* [Running pair_maker.py](https://github.com/morriscb/The-wiZZ/wiki/Running-pair_maker.py)
 
 pdf_maker.py demo
 
