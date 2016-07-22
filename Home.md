@@ -10,4 +10,4 @@ pair_maker.py demo: This is the part of the code that creates the HDF5 data file
 pdf_maker.py demo
 *Full pdf_maker.py demo
 
-STOMP Installation: WARNING::This install is currently only tested for Ubuntu14.04. It will likely work for other Linux systems but there is no guarantee. Feel free to open an issue on the repository's [GitHub page](https://github.com/morriscb/astro-stomp) if you have issues with the install.
+[Stomp Installation](https://github.com/morriscb/The-wiZZ/wiki/Stomp-Installation): WARNING::This install is currently only tested for Ubuntu14.04. It will likely work for other Linux systems but there is no guarantee. Feel free to open an issue on the repository's [GitHub page](https://github.com/morriscb/astro-stomp) if you have issues with the install.
