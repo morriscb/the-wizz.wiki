@@ -11,9 +11,9 @@ In this directory you'll find a photometric catalog and a spectroscopic named re
     COSMOS30_iband_2009.fits
     zCOSMOS_public_BRIGHT_Flag34_Flag134.fits
 
-We'll be making three maps in total: one for the spectra, one for the unmasked photometric objects, and one for photometric masked objects. The way we will use these Maps is we will intersect the Map derived from the spectra with the unmasked photometric objects and then exclude the Map created by the photometric masked objects. In this way we will create an conservative, approximate mask of the survey area we can use for redshift recovery. We will start with the spectra.
+We'll be making two maps in total: one for the spectra and one for the unmasked photometric objects. The way we will use these Maps is we will intersect the Map derived from the spectra with the unmasked photometric objects. In this way we will create an approximate mask of the survey area we can use for redshift recovery. We will start with the spectra.
 
-The program we are going to use for this task is called stomp_adapt_map.py which is in the utility_programs directory of The-wiZZ. This code takes in a fits file of object locations, translates these locations into pixels at a fixed resolution and then combines those pixels into a STOMP Map. Our goal here is to chose a pixel size such that the Map has on average >=5 objects per pixel added into the mask. For the spectra file above our command to create this map is
+The program we are going to use for this task is called stomp_adapt_map.py which is in the utility_programs directory of The-wiZZ. This code takes in a fits file of object locations, translates these locations into pixels at a fixed resolution and then combines those pixels into a STOMP Map. Our goal here is to chose a pixel size such that the Map has on average >=5 objects per pixel added into the mask. It's best to try to get as close to this number as possible. For the spectra file above our command to create this map is
 
     python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=zCOSMOS_public_BRIGHT_Flag34_Flag134.fits --output_stomp_map=zCOSMOS_public_BRIGHT_Flag34_Flag134_r256.map --ra_name=ALPHA_J2000 --dec_name=DELTA_J2000 --resolution=256
     
@@ -25,7 +25,28 @@ The resultant output is
 	Final Map Area: 1.44858855 deg ^2; Ratio vs bounding box: 0.88721577
 	Objects per pixel 19.16975309
 
-which is a pretty good map. 
+which is a pretty good map. Now we create a map with out photometric objects
+
+    python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=COSMOS30_iband_2009_good_objects.fits --output_stomp_map=COSMOS30_iband_2009_good_objects_r2048.map --ra_name=ra --dec_name=dec --resolution=2048
+
+Which produces the output
+
+    Creating bounding area...
+	Max possible Area: 1.99967932 deg^2
+    Creating STOMP map...
+	Final Map Area: 1.77318016 deg ^2; Ratio vs bounding box: 0.88673226
+	Objects per pixel 13.08265610
+
+Now we want to intersect the two maps. This is simply done in python with STOMP using the following commands.
+
+    import stomp
+    stomp_map = stomp.Map('COSMOS30_iband_2009_good_objects_r2048.map')
+    int_map = stomp.Map('zCOSMOS_public_BRIGHT_Flag34_Flag134_r256.map')
+    stomp_map.IntersectMap(int_map)
+    print(stomp_map.Area())
+    stomp_map.Write('COSMOS30_X_zCOSMOS_BRIGHT.map')
+
+The print statement tells us that we have a map with a final area of 1.2906 deg^2. The last line produces the map we can then use with The-wiZZ. From here we are ready to use The-wiZZ!
 
 **From a fits mask**
 
