@@ -4,7 +4,7 @@ On this page we will create a masked catalog with our new STOMP Map from the [ST
 
 First we need to mask the catalog with our new STOMP Map. We can do this with the utility_program stomp_mask_catalog.py. The command for our data looks like
 
-    python ~/src/The-wiZZ/utility_programs/stomp_mask_catalog.py --stomp_map=COSMOS30_X_zCOSMOS_BRIGHT_excluded.map --n_regions=8 --input_fits_file=COSMOS30_iband_2009_good_objects.fits --output_fits_file=COSMOS30_iband_2009_good_objects_stomp_masked_nregion8.fits --ra_name=ra --dec_name=dec
+    python ~/src/The-wiZZ/utility_programs/stomp_mask_catalog.py --stomp_map=COSMOS30_X_zCOSMOS_BRIGHT_excluded.map --n_regions=8 --input_fits_file=COSMOS_iband_2009_good_objects.fits --output_fits_file=COSMOS30_iband_2009_good_objects_stomp_masked_nregion8.fits --ra_name=ra --dec_name=dec
 
 This is the version of the catalog we will use from now on. Since it is masked by the data we can do fancy things with the redshift recovery. Note the command requesting the number of regions. This splits up the area of the STOMP Map automatically into square-ish, equal area subregions for the spatial bootstrapping that The-wiZZ preforms in order to compute its errors. This number should always be at minimum 8 and should either represent the number of unique pointings in the survey or number of regions should be taken such that each region is a given area TOTAL_AREA / n_regions ~ 1.0 deg^2 for instance. This number needs to be matched between this call to create a masked catalog and the number of regions produced in pair_maker.py
 
