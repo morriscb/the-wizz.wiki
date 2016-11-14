@@ -9,6 +9,7 @@ Some surveys do not provide an observing or exclusion mask as part of their data
 In this directory you'll find a photometric catalog and a spectroscopic named respectively
 
     COSMOS30_iband_2009.fits
+    COSMOS30_iband_2009_good_objects.fits
     zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits
 
 We'll be making two maps in total: one for the spectra and one for the unmasked photometric objects. The way we will use these Maps is we will intersect the Map derived from the spectra with the unmasked photometric objects. In this way we will create an approximate mask of the survey area we can use for redshift recovery. We will start with the spectra.
