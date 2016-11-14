@@ -6,6 +6,7 @@ pair_maker.py demo:
 * [STOMP maps](https://github.com/morriscb/The-wiZZ/wiki/STOMP-Maps)
 * [Running pair_maker.py](https://github.com/morriscb/The-wiZZ/wiki/Running-pair_maker.py)
 
-pdf_maker.py demo
+pdf_maker.py demo:
+* [Creating a clustering redshift for a photometric sample.]()
 
 [Stomp Installation](https://github.com/morriscb/The-wiZZ/wiki/Stomp-Installation): Feel free to open an issue on the repository's [GitHub page](https://github.com/morriscb/astro-stomp) if you have issues with the install.
