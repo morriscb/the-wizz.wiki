@@ -15,7 +15,7 @@ We'll be making two maps in total: one for the spectra and one for the unmasked 
 
 The program we are going to use for this task is called stomp_adapt_map.py which is in the utility_programs directory of The-wiZZ. This code takes in a fits file of object locations, translates these locations into pixels at a fixed resolution and then combines those pixels into a STOMP Map. Our goal here is to chose a pixel size such that the Map has on average >=5 objects per pixel added into the mask. It's best to try to get as close to this number as possible. For the spectra file above our command to create this map is
 
-    python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits --output_stomp_map=zCOSMOS_BRIGHT_v3.5_Flag34_Flag134_r256.map --ra_name=ALPHA_J2000 --dec_name=DELTA_J2000 --resolution=256
+    python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits --output_stomp_map=zCOSMOS_BRIGHT_v3.5_Flag34_Flag134_r256.map --ra_name=ra --dec_name=dec --resolution=256
     
 The resultant output is
 
