@@ -35,7 +35,7 @@ Several warnings will appear durning this step (lambda) don't worry. Now we need
 Check to see that stomp.py was created and try importing it in python or ipython. I usually test this by trying to create a single STOMP pixel and testing its coordinates. In an interactive python session try.
 
     import stomp
-    pix = stomp.Pix() #Load the origin STOMP pixel
+    pix = stomp.Pixel() #Load the origin STOMP pixel
     print(pix.Area(pix)) # print the area of the pixel in deg^2. Should return ~88.14735309704973
     print(pix.RA()) # Get the pixel RA should be 289.61721970719054
     print(pix.DEC()) # Get the pixel DEC should be 17.454934600660582
