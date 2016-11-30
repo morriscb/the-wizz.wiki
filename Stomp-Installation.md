@@ -1,5 +1,7 @@
 This will walk you through the corse grain steps of installing the spherical pixelization library STOMP. The original repository can be found [here](https://github.com/ryanscranton/astro-stomp). It is recommended to use fork associated with The-wiZZ (https://github.com/morriscb/astro-stomp) which removes the need for some specialized libraries.
 
+**WARNING: This code does not currently compile on Mac with clang.**
+
 To use STOMP for The-wiZZ we need to compile both the C++ version of the code and the python wrappers. Throughout this process we will assume the user will be locally installing STOMP into a custom directory.
 
 First, download code from https://github.com/morriscb/astro-stomp. In this tutorial we will assume one is using git. In the parent directory of your choice run the command
