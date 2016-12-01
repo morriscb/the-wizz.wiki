@@ -28,7 +28,7 @@ The resultant output is
 
 which is a pretty good map. Now we create a map with out photometric objects
 
-    python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=COSMOS_iband_2009_good_objects.fits --output_stomp_map=COSMOS_iband_2009_good_objects_r2048.map --ra_name=ra --dec_name=dec --resolution=2048
+    python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=COSMOS30_iband_2009_good_objects.fits --output_stomp_map=COSMOS_iband_2009_good_objects_r2048.map --ra_name=ra --dec_name=dec --resolution=2048
 
 Which produces the output
 
