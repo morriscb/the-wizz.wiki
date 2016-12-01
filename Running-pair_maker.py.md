@@ -1,6 +1,6 @@
 On this page we will create a masked catalog with our new STOMP Map from the [STOMP Map tutorial](https://github.com/morriscb/The-wiZZ/wiki/STOMP-Maps) and the catalogs provided at 
 
-    https://drive.google.com/open?id=0Bysu9CZjf24zbGJDQTl4cGNMZ0U
+    https://drive.google.com/open?id=0Bysu9CZjf24zRjd6VGJ1NjVIYnc
 
 First we need to mask the catalog with our new STOMP Map. We can do this with the utility_program stomp_mask_catalog.py. The command for our data looks like
 
