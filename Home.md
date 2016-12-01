@@ -9,4 +9,4 @@ pair_maker.py demo:
 pdf_maker.py demo:
 * [Creating a clustering redshift for a photometric sample.](https://github.com/morriscb/The-wiZZ/wiki/pdf_maker.py-demo)
 
-[Stomp Installation](https://github.com/morriscb/The-wiZZ/wiki/Stomp-Installation): Feel free to open an issue on the repository's [GitHub page](https://github.com/morriscb/astro-stomp) if you have issues with the install.
+[Stomp Installation](https://github.com/morriscb/The-wiZZ/wiki/Stomp-Installation): Feel free to open an issue on the repository's [GitHub page](https://github.com/morriscb/astro-stomp) if you have issues with the install. In the future we plan to distribute The-wiZZ inside of a Docker container for simple installation and compatibility across all platforms.
