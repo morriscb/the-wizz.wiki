@@ -18,8 +18,8 @@ Using this sub-sample we run the pdf_maker portion of The-wiZZ with the followin
 
 In order, this command for pdf_maker loads our HDF5 file, selects the physical scale R=30-300 [kpc] as the one to run, loads the subsample of objects we just created, specifies the unique id of these objects to match in the HDF5 file, specifies the column name of the spatial regions to bootstrap over, defines the name of the file to output results to, sets the minimum redshift to bin the reference sample, sets the maximum redshift to bin, number of bins for the reference sample, type of binning in this class logspace binning, use signal matched filter weighting as a function of physical scale, use two cores to compute the results. Descriptions of each of these flags can be found in the file [input_flags.py](https://github.com/morriscb/The-wiZZ/blob/master/input_flags.py).
 
-If we plot the results they look like this:
-![Clustering-z for the bin z=0.3-0.5 from COSMOS normalized to an integral of 1.](https://drive.google.com/open?id=0Bysu9CZjf24zQlVaUWpieHJlUE0)
+If we plot the results they look like this: 
+[Clustering-z for the bin z=0.3-0.5 from COSMOS normalized to an integral of 1.](https://drive.google.com/open?id=0Bysu9CZjf24zQlVaUWpieHJlUE0)
 
 That's the basics of it. There are more advanced options for running The-wiZZ or getting higher quality recoveries, but this is the simplest analysis one can do.
 
