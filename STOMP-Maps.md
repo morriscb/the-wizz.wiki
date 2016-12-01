@@ -28,7 +28,7 @@ The resultant output is
 
 which is a pretty good map. Now we create a map with out photometric objects
 
-    python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=COSMOS30_iband_2009_good_objects.fits --output_stomp_map=COSMOS_iband_2009_good_objects_r2048.map --ra_name=ra --dec_name=dec --resolution=2048
+    python ~/src/The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=COSMOS30_iband_2009_good_objects.fits --output_stomp_map=COSMOS30_iband_2009_good_objects_r2048.map --ra_name=ra --dec_name=dec --resolution=2048
 
 Which produces the output
 
@@ -41,10 +41,10 @@ Which produces the output
 Now we want to intersect the two maps. This is simply done in python with STOMP using the following commands.
 
     import stomp
-    stomp_map = stomp.Map('COSMOS_iband_2009_good_objects_r2048.map')
+    stomp_map = stomp.Map('COSMOS30_iband_2009_good_objects_r2048.map')
     int_map = stomp.Map('zCOSMOS_BRIGHT_v3.5_Flag34_Flag134_r256.map')
-    stomp_map.IntersectMap(int_map) #Prints 1.3247204435155753
-    print(stomp_map.Area())
+    stomp_map.IntersectMap(int_map) 
+    print(stomp_map.Area()) #Prints 1.3247204435155753
     stomp_map.Write('COSMOS30_X_zCOSMOS_BRIGHT.map')
 
 The print statement tells us that we have a map with a final area of 1.2906 deg^2. The last line produces the map we can then use with The-wiZZ. From here we are ready to use The-wiZZ!
