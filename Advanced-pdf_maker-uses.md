@@ -18,3 +18,4 @@ and so on. By using the same file for different runs of pdf_maker the bootstrap 
 
 **output_region_pickle_file**
 
+The Python pickle file output by this flag contains intermediate products for computing the over-density in region for each reference redshift bin. This is essentially the data that is bootstrapped over when running the code. These outputs can be used by the utility program combine_region_pickles.py which runs a spatial bootstrapping using the input pickle files. This is useful for separating large area surveys into smaller batches for computation and combining them later into a the full survey. It also can be used to combine different surveys and areas in a given survey that are covered by different spectra. For instance, a photometric survey may be completely covered by one spectroscopic survey but may have smaller areas within that have deeper spectra. Such sub-data should be run separately and combined later. 
