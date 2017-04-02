@@ -8,13 +8,13 @@ Now that you have Docker installed we can download and start using The-wiZZ. Fir
 
 Now that we have the image installed, the next question is how do we use it to run The-wiZZ? The simplest way for some users will be interactively. For instance say you'd like to run through the demos from this wiki ([STOMP maps](https://github.com/morriscb/The-wiZZ/wiki/STOMP-Maps), [Running pair_maker.py](https://github.com/morriscb/The-wiZZ/wiki/Running-pair_maker.py), [Running pdf_maker.py](https://github.com/morriscb/The-wiZZ/wiki/pdf_maker.py-demo)) and have downloaded the data from those demos and put them some local directory. We can access that data within the Docker container and use The-wiZZ interactively using the following command:
 
-    docker run -v [your local directory]:/data -it the-wizz bash
+    docker run -v [your local directory]:/data -it morriscb/the-wizz bash
 
 The launches an interactive bash shell within the-wizz docker container. The -v option tells Docker to mount a directory on your local machine into the container at /data. -it tells docker to run the-wizz container interactively. bash is the command we would like to run. Using this one could run through the demos from start to finish without ever having to compile STOMP or check that you have the correct python packages installed.
 
 One need not run any of the command interactively, however. If you would like to run the pair_maker.py from its [demo](https://github.com/morriscb/The-wiZZ/wiki/pdf_maker.py-demo) you could use:
 
-    docker run -v [your local directory]:/data the-wizz pair_maker.py --stomp_map=/data/COSMOS30_X_zCOSMOS_BRIGHT.map --n_regions=8 --target_sample_file=/data/zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits --target_ra_name=ra --target_dec_name=dec --target_redshift_name=z --unknown_sample_file=/data/COSMOS30_iband_2009_good_objects_stomp_masked_nregion8.fits --unknown_ra_name=ra --unknown_dec_name=dec --unknown_index_name=id --min_scale=3,30,100 --max_scale=30,300,600 --n_randoms=10 --output_pair_hdf5_file=/data/COSMOS30_iband_2009_The-wiZZ_nregion8.hdf5
+    docker run -v [your local directory]:/data morriscb/the-wizz pair_maker.py --stomp_map=/data/COSMOS30_X_zCOSMOS_BRIGHT.map --n_regions=8 --target_sample_file=/data/zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits --target_ra_name=ra --target_dec_name=dec --target_redshift_name=z --unknown_sample_file=/data/COSMOS30_iband_2009_good_objects_stomp_masked_nregion8.fits --unknown_ra_name=ra --unknown_dec_name=dec --unknown_index_name=id --min_scale=3,30,100 --max_scale=30,300,600 --n_randoms=10 --output_pair_hdf5_file=/data/COSMOS30_iband_2009_The-wiZZ_nregion8.hdf5
 
 The only difference from the command we used perviously is that we have appended /data/ in front of all of the data we are loading. pdf_maker.py can be called in a similar way as can the programs within the directory utility_programs.
 
