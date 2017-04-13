@@ -2,21 +2,20 @@ At the heart of doing any useful analysis with STOMP is the concept of a STOMP M
 
 **From data points**
 
-Some surveys do not provide an observing or exclusion mask as part of their data release. Why they do this is a question left to the ages but we can at least try to intuit their mask from their object catalogs. The example data we will use here comes from the COSMOS survey and is their i-band detected, 30 band catalog, and the public portion of the zCOSMOS spectroscopic survey. You can find the 2 fits files we will use for creating this mask at the following link
+Some surveys do not provide an observing or exclusion mask as part of their data release. Why they do this is a question left to the ages but we can at least try to intuit their mask from their object catalogs. The example data we will use here comes from the COSMOS survey and is their i-band detected, 30 band catalog, and the public portion of the zCOSMOS spectroscopic survey. You can find the 2 fits inside of this repository at
 
-    https://drive.google.com/open?id=0Bysu9CZjf24zRjd6VGJ1NjVIYnc
+    the-wizz/tests/data
 
 In this directory you'll find a photometric catalog and a spectroscopic named respectively
 
-    COSMOS30_iband_2009.fits
-    COSMOS30_iband_2009_good_objects.fits
+    COSMOS_iband_2009_radecidstomp_regionzp_best.fits
     zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits
 
 We'll be making two maps in total: one for the spectra and one for the unmasked photometric objects. The way we will use these Maps is we will intersect the Map derived from the spectra with the unmasked photometric objects. In this way we will create an approximate mask of the survey area we can use for redshift recovery. We will start with the spectra.
 
-The program we are going to use for this task is called stomp_adapt_map.py which is in the utility_programs directory of The-wiZZ. This code takes in a fits file of object locations, translates these locations into pixels at a fixed resolution and then combines those pixels into a STOMP Map. Our goal here is to chose a pixel size such that the Map has on average >=5 objects per pixel added into the mask. It's best to try to get as close to this number as possible. For the spectra file above our command to create this map is
+The program we are going to use for this task is called stomp_adapt_map.py which is in the utility_programs directory of the-wizz. This code takes in a fits file of object locations, translates these locations into pixels at a fixed resolution and then combines those pixels into a STOMP Map. Our goal here is to chose a pixel size such that the Map has on average >=5 objects per pixel added into the mask. It's best to try to get as close to this number as possible. For the spectra file above our command to create this map is
 
-    python The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits --output_stomp_map=zCOSMOS_BRIGHT_v3.5_Flag34_Flag134_r256.map --ra_name=ra --dec_name=dec --resolution=256
+    python the-wizz/utility_programs/stomp_adapt_map.py --input_fits_file=zCOSMOS_BRIGHT_v3.5_spec_FLAG34_FLAG134.fits --output_stomp_map=zCOSMOS_BRIGHT_v3.5_Flag34_Flag134_r256.map --ra_name=ra --dec_name=dec --resolution=256
     
 The resultant output is
 
@@ -28,7 +27,7 @@ The resultant output is
 
 which is a pretty good map. Now we create a map with out photometric objects
 
-    python The-wiZZ/utility_programs/stomp_adapt_map.py --input_fits_file=COSMOS30_iband_2009_good_objects.fits --output_stomp_map=COSMOS30_iband_2009_good_objects_r2048.map --ra_name=ra --dec_name=dec --resolution=2048
+    python the-wizz/utility_programs/stomp_adapt_map.py --input_fits_file=COSMOS_iband_2009_radecidstomp_regionzp_best.fits --output_stomp_map=COSMOS30_iband_2009_good_objects_r2048.map --ra_name=ra --dec_name=dec --resolution=2048
 
 Which produces the output
 
@@ -47,7 +46,7 @@ Now we want to intersect the two maps. This is simply done in python with STOMP 
     print(stomp_map.Area()) #Prints 1.3247204435155753
     stomp_map.Write('COSMOS30_X_zCOSMOS_BRIGHT.map')
 
-The print statement tells us that we have a map with a final area of 1.2906 deg^2. The last line produces the map we can then use with The-wiZZ. From here we are ready to use The-wiZZ!
+The print statement tells us that we have a map with a final area of 1.2906 deg^2. The last line produces the map we can then use with the-wizz. From here we are ready to use the-wizz!
 
 **From a fits mask**
 
