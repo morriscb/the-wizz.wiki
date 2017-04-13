@@ -1,8 +1,6 @@
-This will walk you through the corse grain steps of installing the spherical pixelization library STOMP. The original repository can be found [here](https://github.com/ryanscranton/astro-stomp). It is recommended to use fork associated with The-wiZZ (https://github.com/morriscb/astro-stomp) which removes the need for some specialized libraries.
+This will walk you through the corse grain steps of installing the spherical pixelization library STOMP. The original repository can be found [here](https://github.com/ryanscranton/astro-stomp). It is recommended to use fork associated with the-wizz (https://github.com/morriscb/astro-stomp) which removes the need for some specialized libraries.
 
-**WARNING: This code does not currently compile on Mac with clang.**
-
-To use STOMP for The-wiZZ we need to compile both the C++ version of the code and the python wrappers. Throughout this process we will assume the user will be locally installing STOMP into a custom directory.
+To use STOMP for the-wizz we need to compile both the C++ version of the code and the python wrappers. Throughout this process we will assume the user will be locally installing STOMP into a custom directory.
 
 First, download code from https://github.com/morriscb/astro-stomp. In this tutorial we will assume one is using git. In the parent directory of your choice run the command
 
@@ -42,4 +40,4 @@ Check to see that stomp.py was created and try importing it in python or ipython
     print(pix.RA()) # Get the pixel RA should be 289.61721970719054
     print(pix.DEC()) # Get the pixel DEC should be 17.454934600660582
 
-We haven't tested the whole code base, but we have just tested the most important parts which are the point and pixel classes. Make sure stomp.py is included in your PYTHONPATH before running the rest of The-wiZZ.
+We haven't tested the whole code base, but we have just tested the most important parts which are the point and pixel classes. Make sure stomp.py is included in your PYTHONPATH before running the rest of the-wizz.
